@@ -140,7 +140,6 @@ input, select {
   overflow-y: auto;
   z-index: 30;
 }
-.hidden { display: none; }
 .close-btn {
   float: right;
   border: 1px solid var(--border);
@@ -158,6 +157,9 @@ input, select {
   place-items: center;
   z-index: 40;
 }
+
+/* Keep hidden utility last so it always wins over component display rules. */
+.hidden { display: none !important; }
 .modal-card {
   width: min(560px, 95vw);
   max-height: 80vh;
