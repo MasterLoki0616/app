@@ -1,142 +1,94 @@
-const data = {
+const fallbackData = {
   races: [
     {
-      id: "tr-istanbul-2026-02-01-r3",
+      id: "fallback-race",
       date: "2026-02-01",
-      track: "Veliefendi (Istanbul)",
+      track: "Fallback Track",
       country: "TR",
-      raceNumber: 3,
+      raceNumber: 1,
       time: "14:30",
-      distance: 1600,
-      surface: "Turf",
-      going: "Good",
+      distance: null,
+      surface: "-",
+      going: "-",
       horses: [
         {
-          id: "h-ankara-flame",
-          name: "Ankara Flame",
-          saddle: 4,
-          jockey: "M. Demir",
-          trainer: "E. Kaya",
-          winProb: 0.31,
-          top3Prob: 0.66,
-          confidence: "high",
-          factors: [
-            { k: "Recent form", v: "+ last 3 avg finish 2.0" },
-            { k: "Distance fit", v: "+ strong at 1400–1700m" },
-            { k: "Track profile", v: "+ 2 wins at this track" },
-            { k: "Weight", v: "- carries +1.5kg vs field avg" }
-          ],
-          stats: { ageSex: "4yo M", last5: "1-2-3-1-2", jockeyWin30: "15%", trainerWin30: "12%" }
-        },
-        {
-          id: "h-bosphorus-wind",
-          name: "Bosphorus Wind",
+          id: "fallback-horse",
+          name: "No data horse",
           saddle: 1,
-          jockey: "A. Yildiz",
-          trainer: "S. Aras",
-          winProb: 0.24,
-          top3Prob: 0.57,
-          confidence: "medium",
-          factors: [
-            { k: "Draw bias", v: "+ favorable low draw" },
-            { k: "Jockey form", v: "+ top-3 in 42% last 90d" },
-            { k: "Surface", v: "- turf win rate below field avg" }
-          ],
-          stats: { ageSex: "5yo G", last5: "3-4-2-5-1", jockeyWin30: "11%", trainerWin30: "9%" }
-        },
-        {
-          id: "h-golden-steppe",
-          name: "Golden Steppe",
-          saddle: 7,
-          jockey: "K. Akin",
-          trainer: "F. Goren",
-          winProb: 0.16,
-          top3Prob: 0.45,
-          confidence: "medium",
-          factors: [
-            { k: "Pace setup", v: "+ benefits from likely fast pace" },
-            { k: "Class move", v: "- stepping up in class" }
-          ],
-          stats: { ageSex: "3yo F", last5: "2-6-3-2-4", jockeyWin30: "8%", trainerWin30: "10%" }
-        },
-        {
-          id: "h-kapadokya-star",
-          name: "Kapadokya Star",
-          saddle: 2,
-          jockey: "R. Soylu",
-          trainer: "N. Tunc",
-          winProb: 0.12,
-          top3Prob: 0.34,
+          jockey: "-",
+          trainer: "-",
+          winProb: 1,
+          top3Prob: 1,
           confidence: "low",
-          factors: [
-            { k: "Recency", v: "- 75 days since last run" },
-            { k: "Distance", v: "+ improved at mile" }
-          ],
-          stats: { ageSex: "4yo F", last5: "7-2-5-3-8", jockeyWin30: "6%", trainerWin30: "7%" }
-        }
-      ]
-    },
-    {
-      id: "tr-izmir-2026-02-01-r5",
-      date: "2026-02-01",
-      track: "Sirinyer (Izmir)",
-      country: "TR",
-      raceNumber: 5,
-      time: "16:05",
-      distance: 1200,
-      surface: "Dirt",
-      going: "Fast",
-      horses: [
-        {
-          id: "h-aegean-bolt",
-          name: "Aegean Bolt",
-          saddle: 6,
-          jockey: "T. Cakir",
-          trainer: "D. Koc",
-          winProb: 0.29,
-          top3Prob: 0.61,
-          confidence: "high",
-          factors: [
-            { k: "Sprint speed", v: "+ best last-600m split" },
-            { k: "Surface", v: "+ proven dirt runner" }
-          ],
-          stats: { ageSex: "4yo M", last5: "1-1-4-2-3", jockeyWin30: "13%", trainerWin30: "14%" }
-        },
-        {
-          id: "h-smyrna-mist",
-          name: "Smyrna Mist",
-          saddle: 3,
-          jockey: "C. Er",
-          trainer: "Y. Turan",
-          winProb: 0.21,
-          top3Prob: 0.52,
-          confidence: "medium",
-          factors: [
-            { k: "Consistency", v: "+ low finish variance" },
-            { k: "Weight", v: "- top carried weight" }
-          ],
-          stats: { ageSex: "5yo F", last5: "2-2-3-4-2", jockeyWin30: "10%", trainerWin30: "8%" }
-        },
-        {
-          id: "h-anatolia-run",
-          name: "Anatolia Run",
-          saddle: 8,
-          jockey: "P. Ince",
-          trainer: "B. Duran",
-          winProb: 0.14,
-          top3Prob: 0.37,
-          confidence: "low",
-          factors: [
-            { k: "Draw", v: "- wide gate in sprint" },
-            { k: "Upside", v: "+ improving speed trend" }
-          ],
-          stats: { ageSex: "3yo C", last5: "6-5-3-2-4", jockeyWin30: "7%", trainerWin30: "9%" }
+          factors: [{ k: "Data", v: "Could not fetch TJK data" }],
+          stats: { ageSex: "-", last5: "-", jockeyWin30: "-", trainerWin30: "-" }
         }
       ]
     }
   ]
 };
 
+const i18n = {
+  en: {
+    title: "AI Horse Racing Analysis",
+    subtitle: "Turkey-first MVP · Explainable win / top-3 probabilities",
+    raceSelection: "1) Race Selection",
+    date: "Date",
+    track: "Track",
+    surface: "Surface",
+    predictions: "2) Predictions",
+    sortBy: "Sort by:",
+    watchlist: "Watchlist",
+    reload: "Reload Races",
+    close: "Close",
+    favorites: "Favorites / Watchlist",
+    noFavorites: "No favorites yet.",
+    allTracks: "All tracks",
+    noRaces: "No races match filters.",
+    horseDetails: "Horse/Jockey details",
+    why: "Why this prediction?",
+    add: "Add to watchlist",
+    win: "Win Probability",
+    top3: "Top-3 Probability",
+    confidenceHigh: "High confidence",
+    confidenceMedium: "Medium confidence",
+    confidenceLow: "Low confidence",
+    loading: "Loading real races from TJK...",
+    loaded: "Live races loaded from tjk.org",
+    loadFail: "Could not load live races. Showing fallback data."
+  },
+  tr: {
+    title: "Yapay Zeka At Yarışı Analizi",
+    subtitle: "Türkiye odaklı MVP · Açıklanabilir kazanma / ilk 3 olasılıkları",
+    raceSelection: "1) Yarış Seçimi",
+    date: "Tarih",
+    track: "Hipodrom",
+    surface: "Pist",
+    predictions: "2) Tahminler",
+    sortBy: "Sırala:",
+    watchlist: "Takip Listesi",
+    reload: "Yarışları Yenile",
+    close: "Kapat",
+    favorites: "Favoriler / Takip Listesi",
+    noFavorites: "Henüz favori yok.",
+    allTracks: "Tüm hipodromlar",
+    noRaces: "Filtrelere uygun yarış bulunamadı.",
+    horseDetails: "At/Jokey detayları",
+    why: "Bu tahmin neden?",
+    add: "Takibe ekle",
+    win: "Kazanma Olasılığı",
+    top3: "İlk 3 Olasılığı",
+    confidenceHigh: "Yüksek güven",
+    confidenceMedium: "Orta güven",
+    confidenceLow: "Düşük güven",
+    loading: "Gerçek yarışlar TJK'dan yükleniyor...",
+    loaded: "Canlı yarışlar tjk.org üzerinden yüklendi",
+    loadFail: "Canlı yarışlar yüklenemedi. Yedek veri gösteriliyor."
+  }
+};
+
+let currentLang = "en";
+let data = fallbackData;
 let selectedRace = data.races[0];
 let sortBy = "win";
 const watchlist = JSON.parse(localStorage.getItem("watchlist") || "[]");
@@ -155,19 +107,42 @@ const watchlistModal = document.getElementById("watchlistModal");
 const closeWatchlist = document.getElementById("closeWatchlist");
 const watchlistItems = document.getElementById("watchlistItems");
 const watchCount = document.getElementById("watchCount");
+const langBtn = document.getElementById("langBtn");
+const reloadBtn = document.getElementById("reloadBtn");
+const statusMsg = document.getElementById("statusMsg");
+
+const t = (key) => i18n[currentLang][key] || key;
+
+function applyI18n() {
+  document.getElementById("titleText").textContent = t("title");
+  document.getElementById("subtitleText").textContent = t("subtitle");
+  document.getElementById("raceSelectionText").textContent = t("raceSelection");
+  document.getElementById("dateText").textContent = t("date");
+  document.getElementById("trackText").textContent = t("track");
+  document.getElementById("surfaceText").textContent = t("surface");
+  document.getElementById("predictionsTitle").textContent = t("predictions");
+  document.getElementById("sortByText").textContent = t("sortBy");
+  document.getElementById("sortWinBtn").textContent = "Win %";
+  document.getElementById("sortTop3Btn").textContent = "Top-3 %";
+  document.getElementById("watchlistTitle").textContent = t("favorites");
+  closeWatchlist.textContent = t("close");
+  reloadBtn.textContent = t("reload");
+  watchlistBtn.childNodes[0].textContent = `${t("watchlist")} (`;
+  langBtn.textContent = currentLang === "en" ? "TR" : "EN";
+}
 
 function uniqueTracks() {
   return ["all", ...new Set(data.races.map((r) => r.track))];
 }
 
 function confidenceLabel(c) {
-  return c === "high" ? "High confidence" : c === "medium" ? "Medium confidence" : "Low confidence";
+  return c === "high" ? t("confidenceHigh") : c === "medium" ? t("confidenceMedium") : t("confidenceLow");
 }
 
 function renderFilters() {
-  dateFilter.value = selectedRace.date;
+  dateFilter.value = selectedRace?.date || "";
   trackFilter.innerHTML = uniqueTracks()
-    .map((t) => `<option value="${t}">${t === "all" ? "All tracks" : t}</option>`)
+    .map((tr) => `<option value="${tr}">${tr === "all" ? t("allTracks") : tr}</option>`)
     .join("");
 }
 
@@ -183,11 +158,13 @@ function filteredRaces() {
 function renderRaceList() {
   const races = filteredRaces();
   if (!races.length) {
-    raceList.innerHTML = `<p class="muted">No races match filters.</p>`;
+    raceList.innerHTML = `<p class="muted">${t("noRaces")}</p>`;
+    predictionsEl.innerHTML = "";
+    raceMeta.innerHTML = "";
     return;
   }
 
-  if (!races.find((r) => r.id === selectedRace.id)) {
+  if (!selectedRace || !races.find((r) => r.id === selectedRace.id)) {
     selectedRace = races[0];
   }
 
@@ -196,7 +173,7 @@ function renderRaceList() {
       (r) => `
       <article class="race-item ${r.id === selectedRace.id ? "active" : ""}" data-race="${r.id}">
         <strong>R${r.raceNumber} · ${r.track}</strong>
-        <div class="muted">${r.date} ${r.time} · ${r.distance}m · ${r.surface} · ${r.horses.length} runners</div>
+        <div class="muted">${r.date} ${r.time} · ${r.distance || "-"}m · ${r.surface} · ${r.horses.length} runners</div>
       </article>`
     )
     .join("");
@@ -215,9 +192,10 @@ function addToWatchlist(type, id, label) {
 }
 
 function renderPredictions() {
+  if (!selectedRace) return;
   raceMeta.innerHTML = `
     <strong>${selectedRace.track} · Race ${selectedRace.raceNumber}</strong>
-    <div class="muted">${selectedRace.date} ${selectedRace.time} · ${selectedRace.distance}m ${selectedRace.surface} · Going: ${selectedRace.going}</div>
+    <div class="muted">${selectedRace.date} ${selectedRace.time} · ${selectedRace.distance || "-"}m ${selectedRace.surface} · Going: ${selectedRace.going}</div>
   `;
 
   const cards = sortedHorses();
@@ -235,19 +213,19 @@ function renderPredictions() {
         </div>
 
         <div class="bar-wrap">
-          <div class="bar-label"><span>Win Probability</span><span>${(h.winProb * 100).toFixed(1)}%</span></div>
+          <div class="bar-label"><span>${t("win")}</span><span>${(h.winProb * 100).toFixed(1)}%</span></div>
           <div class="bar"><div class="fill" style="width:${(h.winProb * 100).toFixed(1)}%"></div></div>
         </div>
 
         <div class="bar-wrap">
-          <div class="bar-label"><span>Top-3 Probability</span><span>${(h.top3Prob * 100).toFixed(1)}%</span></div>
+          <div class="bar-label"><span>${t("top3")}</span><span>${(h.top3Prob * 100).toFixed(1)}%</span></div>
           <div class="bar"><div class="fill" style="width:${(h.top3Prob * 100).toFixed(1)}%"></div></div>
         </div>
 
         <div class="actions">
-          <button class="tiny" data-detail="${h.id}">Horse/Jockey details</button>
-          <button class="tiny" data-explain="${h.id}">Why this prediction?</button>
-          <button class="tiny" data-fav="horse:${h.id}:${h.name}">Add to watchlist</button>
+          <button class="tiny" data-detail="${h.id}">${t("horseDetails")}</button>
+          <button class="tiny" data-explain="${h.id}">${t("why")}</button>
+          <button class="tiny" data-fav="horse:${h.id}:${h.name}">${t("add")}</button>
         </div>
       </article>`
     )
@@ -258,26 +236,19 @@ function openHorseDetails(horseId, explain = false) {
   const h = selectedRace.horses.find((x) => x.id === horseId);
   if (!h) return;
 
-  const factors = h.factors
-    .map((f) => `<li><strong>${f.k}</strong>: ${f.v}</li>`)
-    .join("");
+  const factors = (h.factors || []).map((f) => `<li><strong>${f.k}</strong>: ${f.v}</li>`).join("");
 
   drawerContent.innerHTML = `
     <h3>${h.name}</h3>
-    <p class="muted">${h.stats.ageSex} · Jockey: ${h.jockey} · Trainer: ${h.trainer}</p>
-
-    <p><strong>Recent form:</strong> ${h.stats.last5}</p>
-    <p><strong>Jockey win rate (30d):</strong> ${h.stats.jockeyWin30}</p>
-    <p><strong>Trainer win rate (30d):</strong> ${h.stats.trainerWin30}</p>
-
-    <h4>${explain ? "Why this prediction?" : "Key factors"}</h4>
+    <p class="muted">${h.stats?.ageSex || "-"} · Jockey: ${h.jockey} · Trainer: ${h.trainer}</p>
+    <p><strong>Recent form:</strong> ${h.stats?.last5 || "-"}</p>
+    <h4>${explain ? t("why") : "Key factors"}</h4>
     <ul>${factors}</ul>
-    <p class="muted">Compared with this race field average. Updated ${new Date().toLocaleString()}.</p>
     <p class="muted">Probabilities are model estimates, not certainties.</p>
-
-    <button class="primary-btn" data-fav="horse:${h.id}:${h.name}">Add to watchlist</button>
+    <button class="primary-btn" data-fav="horse:${h.id}:${h.name}">${t("add")}</button>
   `;
   drawer.classList.remove("hidden");
+  bindEvents();
 }
 
 function renderWatchlist() {
@@ -286,18 +257,18 @@ function renderWatchlist() {
     ? watchlist
         .map((w) => `<div class="watch-item"><strong>${w.label}</strong><div class="muted">${w.type} · saved ${new Date(w.at).toLocaleString()}</div></div>`)
         .join("")
-    : `<p class="muted">No favorites yet.</p>`;
+    : `<p class="muted">${t("noFavorites")}</p>`;
 }
 
 function bindEvents() {
   document.querySelectorAll(".race-item").forEach((el) => {
-    el.addEventListener("click", () => {
-      const raceId = el.dataset.race;
-      const race = data.races.find((r) => r.id === raceId);
-      if (!race) return;
-      selectedRace = race;
-      render();
-    });
+    el.onclick = () => {
+      const race = data.races.find((r) => r.id === el.dataset.race);
+      if (race) {
+        selectedRace = race;
+        render();
+      }
+    };
   });
 
   document.querySelectorAll(".sort-btn").forEach((btn) => {
@@ -310,14 +281,8 @@ function bindEvents() {
     };
   });
 
-  document.querySelectorAll("[data-detail]").forEach((btn) => {
-    btn.onclick = () => openHorseDetails(btn.dataset.detail, false);
-  });
-
-  document.querySelectorAll("[data-explain]").forEach((btn) => {
-    btn.onclick = () => openHorseDetails(btn.dataset.explain, true);
-  });
-
+  document.querySelectorAll("[data-detail]").forEach((btn) => (btn.onclick = () => openHorseDetails(btn.dataset.detail, false)));
+  document.querySelectorAll("[data-explain]").forEach((btn) => (btn.onclick = () => openHorseDetails(btn.dataset.explain, true)));
   document.querySelectorAll("[data-fav]").forEach((btn) => {
     btn.onclick = () => {
       const [type, id, ...labelParts] = btn.dataset.fav.split(":");
@@ -327,26 +292,43 @@ function bindEvents() {
 }
 
 function render() {
+  applyI18n();
+  renderFilters();
   renderRaceList();
   renderPredictions();
   renderWatchlist();
   bindEvents();
 }
 
-[dateFilter, trackFilter, surfaceFilter].forEach((el) => {
-  el.addEventListener("change", render);
-});
+async function loadLiveRaces() {
+  statusMsg.textContent = t("loading");
+  try {
+    const res = await fetch("/api/races", { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const payload = await res.json();
+    if (!payload.races || payload.races.length === 0) throw new Error("No races");
+    data = { races: payload.races };
+    selectedRace = data.races[0];
+    statusMsg.textContent = `${t("loaded")} · ${new Date(payload.fetchedAt).toLocaleString()}`;
+  } catch (err) {
+    data = fallbackData;
+    selectedRace = data.races[0];
+    statusMsg.textContent = `${t("loadFail")} (${err.message})`;
+  }
+  render();
+}
 
+[dateFilter, trackFilter, surfaceFilter].forEach((el) => el.addEventListener("change", render));
 closeDrawer.addEventListener("click", () => drawer.classList.add("hidden"));
 watchlistBtn.addEventListener("click", () => watchlistModal.classList.remove("hidden"));
 closeWatchlist.addEventListener("click", () => watchlistModal.classList.add("hidden"));
 watchlistModal.addEventListener("click", (e) => {
   if (e.target === watchlistModal) watchlistModal.classList.add("hidden");
 });
-
-function init() {
-  renderFilters();
+langBtn.addEventListener("click", () => {
+  currentLang = currentLang === "en" ? "tr" : "en";
   render();
-}
+});
+reloadBtn.addEventListener("click", loadLiveRaces);
 
-init();
+loadLiveRaces();
