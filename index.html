@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Horse Racing Analysis MVP</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <h1>AI Horse Racing Analysis</h1>
+        <p class="subtitle">Turkey-first MVP · Explainable win / top-3 probabilities</p>
+      </div>
+      <button id="watchlistBtn" class="ghost-btn">Watchlist (<span id="watchCount">0</span>)</button>
+    </header>
+
+    <main class="layout">
+      <section class="panel">
+        <h2>1) Race Selection</h2>
+        <div class="filters">
+          <label>
+            Date
+            <input type="date" id="dateFilter" />
+          </label>
+          <label>
+            Track
+            <select id="trackFilter"></select>
+          </label>
+          <label>
+            Surface
+            <select id="surfaceFilter">
+              <option value="all">All</option>
+              <option value="Turf">Turf</option>
+              <option value="Dirt">Dirt</option>
+              <option value="Synthetic">Synthetic</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="raceList" class="race-list"></div>
+      </section>
+
+      <section class="panel wide">
+        <h2>2) Predictions</h2>
+        <div id="raceMeta" class="race-meta"></div>
+
+        <div class="sort-row">
+          <span>Sort by:</span>
+          <button class="sort-btn active" data-sort="win">Win %</button>
+          <button class="sort-btn" data-sort="top3">Top-3 %</button>
+        </div>
+
+        <div id="predictions" class="predictions"></div>
+      </section>
+    </main>
+
+    <aside id="detailDrawer" class="drawer hidden" aria-live="polite">
+      <button id="closeDrawer" class="close-btn" aria-label="Close details">✕</button>
+      <div id="drawerContent"></div>
+    </aside>
+
+    <div id="watchlistModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Favorites / Watchlist</h3>
+        <div id="watchlistItems"></div>
+        <button id="closeWatchlist" class="primary-btn">Close</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
